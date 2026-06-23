@@ -84,4 +84,4 @@ spring.jpa.hibernate.ddl-auto=update
 
 ## Autor
 
-**[Tu Nombre]**
+**Lucas Emanuel Gaitón**
