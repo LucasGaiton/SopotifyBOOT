@@ -1,4 +1,4 @@
-package com.SpotifyBOOT.demo.modelo;
+package com.SpotifyBOOT.demo.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
