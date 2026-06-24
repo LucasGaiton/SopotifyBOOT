@@ -1,6 +1,7 @@
 /* ============================================================
    SpotifyBOOT — Hoja de estilos global
    Paleta: #1DB954 (verde), #121212 (negro), #282828 (card)
+   Versión 2: agrega estilos para selector de Género Musical
    ============================================================ */
 
 :root {
@@ -293,6 +294,22 @@ body {
     fill: var(--spotify-muted);
 }
 
+/* ── Badge de género (tabla) ─────────────────────────────── */
+
+/* Etiqueta visual que muestra el género de cada playlist en la tabla */
+.sp-genre-badge {
+    display: inline-block;
+    background-color: #1a3a1a;       
+    color: var(--spotify-green);     
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    padding: 3px 10px;
+    border-radius: 500px;
+    border: 1px solid #1DB95440;      
+    white-space: nowrap;
+}
+
 /* ── Empty state ─────────────────────────────────────────── */
 
 .sp-empty {
@@ -347,6 +364,8 @@ body {
     padding: 32px;
 }
 
+/* ── Campos del formulario ───────────────────────────────── */
+
 .sp-field {
     margin-bottom: 22px;
 }
@@ -361,7 +380,9 @@ body {
     margin-bottom: 8px;
 }
 
-.sp-field input {
+/* Estilos compartidos para input y select */
+.sp-field input,
+.sp-select {
     width: 100%;
     background-color: #3e3e3e;
     border: 1px solid transparent;
@@ -378,15 +399,45 @@ body {
     color: #727272;
 }
 
-.sp-field input:focus {
+.sp-field input:focus,
+.sp-select:focus {
     border-color: var(--spotify-white);
     background-color: #4a4a4a;
 }
 
+/* Ocultar flechas nativas de inputs numéricos */
 .sp-field input[type="number"]::-webkit-inner-spin-button,
 .sp-field input[type="number"]::-webkit-outer-spin-button {
     opacity: 0.4;
 }
+
+/* ── Select de género ────────────────────────────────────── */
+
+/* Reemplaza la flecha nativa del navegador por una personalizada en verde */
+.sp-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%231DB954'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 16px;
+    padding-right: 40px;  /* espacio para la flecha */
+    cursor: pointer;
+}
+
+/* Estilo de las opciones del desplegable */
+.sp-select option {
+    background-color: var(--spotify-card);
+    color: var(--spotify-white);
+    padding: 8px;
+}
+
+/* Opción placeholder ("Seleccione un género...") en gris */
+.sp-select option[value=""] {
+    color: #727272;
+}
+
+/* ── Hint / texto de ayuda ───────────────────────────────── */
 
 .sp-hint {
     font-size: 0.75rem;
@@ -394,17 +445,23 @@ body {
     margin-top: 5px;
 }
 
+/* ── Separador ───────────────────────────────────────────── */
+
 .sp-divider {
     border: none;
     border-top: 1px solid var(--spotify-border);
     margin: 28px 0;
 }
 
+/* ── Fila de dos columnas ────────────────────────────────── */
+
 .sp-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
 }
+
+/* ── Acciones del formulario ─────────────────────────────── */
 
 .sp-actions {
     display: flex;

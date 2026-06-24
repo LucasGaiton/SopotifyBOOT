@@ -1,5 +1,7 @@
 package com.SpotifyBOOT.demo.model;
 
+
+import jakarta.persistence.*;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -7,27 +9,25 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-/**
- * Entidad que representa la tabla principal PLAYLIST según el Caso de Estudio.
- */
+
 @Entity
-@Table(name = "playlists") // Define el nombre de la tabla en la BD 
+@Table(name = "playlists") 
 public class Playlist {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // Generación autoincremental
-    private int intId; // PK: Numérico 5 
+    @GeneratedValue(strategy = GenerationType.IDENTITY) 
+    private int intId; 
 
-    @Column(name = "titulo", nullable = false, length = 50) // Texto 50 
+    @Column(name = "titulo", nullable = false, length = 50) 
     private String strTitulo;
 
-    @Column(name = "interprete", nullable = false, length = 40) // Texto 40 
+    @Column(name = "interprete", nullable = false, length = 40) 
     private String strInterprete;
 
-    @Column(name = "cantidad_temas") // Numérico 3 
+    @Column(name = "cantidad_temas") 
     private int intTemas;
 
-    @Column(name = "duracion_total") // Numérico 5 con 2 decimales 
+    @Column(name = "duracion_total")  
     private double dblDuracion;
 
     // --- Constructores ---
@@ -42,7 +42,6 @@ public class Playlist {
     }
 
     // --- Getters y Setters ---
-    // (Deben incluirse para todos los atributos según los estándares)
     
     public int getIntId() { return intId; }
     public void setIntId(int intId) { this.intId = intId; }
@@ -58,4 +57,13 @@ public class Playlist {
 
     public double getDblDuracion() { return dblDuracion; }
     public void setDblDuracion(double dblDuracion) { this.dblDuracion = dblDuracion; }
+
+
+     // Relación: Muchas playlists pertenecen a un solo género
+    @ManyToOne
+    @JoinColumn(name = "genero_id") // Clave foránea en la BD 
+    private Genero genero;
+    
+    public Genero getGenero() { return genero; }
+    public void setGenero(Genero genero) { this.genero = genero; }
 }

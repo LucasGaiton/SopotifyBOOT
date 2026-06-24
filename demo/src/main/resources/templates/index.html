@@ -45,6 +45,7 @@
                         <th>Intérprete</th>
                         <th>Temas</th>
                         <th>Duración</th>
+                        <th>Género</th>
                         <th></th>
                     </tr>
                 </thead>
@@ -65,6 +66,7 @@
                         <td class="muted" th:text="${p.strInterprete}"></td>
                         <td class="muted" th:text="${p.intTemas} + ' temas'"></td>
                         <td class="muted" th:text="${p.dblDuracion} + ' min'"></td>
+                        <td class="muted" th:text="${p.genero != null ? p.genero.strNombre : 'Sin género'}"></td>
                         <td>
                             <div class="d-flex gap-2 justify-content-end">
                                 <a th:href="@{/playlists/editar/{id}(id=${p.intId})}" class="btn-sp-edit">Editar</a>

@@ -6,42 +6,50 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import com.SpotifyBOOT.demo.model.Playlist;
 import com.SpotifyBOOT.demo.service.PlaylistService;
+import com.SpotifyBOOT.demo.service.GeneroService;
 
 
 @Controller
 @RequestMapping("/playlists")
 public class PlaylistController {
 
+     @Autowired
+    private PlaylistService playlistServicio;
+
     @Autowired
-    private PlaylistService servicio;
+    private GeneroService generoServicio;
 
     @GetMapping
     public String listarPlaylists(Model modelo) {
-        modelo.addAttribute("playlists", servicio.listarTodas());
-        return "index"; // Retorna playlists.html
+        modelo.addAttribute("playlists", playlistServicio.listarTodas());
+        return "index"; 
     }
 
-    @GetMapping("/nuevo")
+   @GetMapping("/nuevo")
     public String mostrarFormularioRegistro(Model modelo) {
         modelo.addAttribute("playlist", new Playlist());
-        return "formulario"; // Retorna formulario.html
+        // Pasamos la lista de géneros a la vista 
+        modelo.addAttribute("listaGeneros", generoServicio.listarTodos());
+        return "formulario";
     }
+
 
     @PostMapping("/guardar")
     public String guardarPlaylist(@ModelAttribute("playlist") Playlist playlist) {
-        servicio.guardar(playlist);
+        playlistServicio.guardar(playlist);
         return "redirect:/playlists";
     }
 
-    @GetMapping("/editar/{id}")
+     @GetMapping("/editar/{id}")
     public String mostrarFormularioEditar(@PathVariable int id, Model modelo) {
-        modelo.addAttribute("playlist", servicio.obtenerPorId(id));
+        modelo.addAttribute("playlist", playlistServicio.obtenerPorId(id));
+        modelo.addAttribute("listaGeneros", generoServicio.listarTodos());
         return "formulario";
     }
 
     @GetMapping("/eliminar/{id}")
     public String eliminarPlaylist(@PathVariable int id) {
-        servicio.eliminar(id);
+        playlistServicio.eliminar(id);
         return "redirect:/playlists";
     }
 }
