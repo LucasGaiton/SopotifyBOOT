@@ -37,17 +37,56 @@ Tabla secundaria vinculando Playlists con sus Géneros Musicales mediante una re
 
 ---
 
-## 📂 Estructura del proyecto
+## 📂 Scripts sql para cargar la base de datos
+
+
 
 ```
-src/
-├── main/
-│   ├── java/
-│   │   └── (Controller · Service · Repository · Entity)
-│   └── resources/
-│       ├── templates/       # Vistas HTML con Thymeleaf
-│       ├── static/          # CSS, JS e imágenes
-│       └── application.properties
+-- ── Tabla: generos ────────────────────────────────────────
+-- Se insertan primero porque playlists depende de sus IDs (FK)
+
+INSERT INTO generos (nombre) VALUES ('Rock');
+INSERT INTO generos (nombre) VALUES ('Pop');
+INSERT INTO generos (nombre) VALUES ('Jazz');
+INSERT INTO generos (nombre) VALUES ('Electrónica');
+INSERT INTO generos (nombre) VALUES ('Hip-Hop');
+INSERT INTO generos (nombre) VALUES ('Clásica');
+INSERT INTO generos (nombre) VALUES ('Reggaeton');
+INSERT INTO generos (nombre) VALUES ('Metal');
+
+-- ── Tabla: playlists ──────────────────────────────────────
+-- genero_id referencia el id de la tabla generos
+-- (1=Rock, 2=Pop, 3=Jazz, 4=Electrónica, 5=Hip-Hop, 6=Clásica, 7=Reggaeton, 8=Metal)
+
+INSERT INTO playlists (titulo, interprete, cantidad_temas, duracion_total, genero_id) 
+VALUES ('Rock Clásico 90s', 'Nirvana', 12, 48.50, 1);
+
+INSERT INTO playlists (titulo, interprete, cantidad_temas, duracion_total, genero_id) 
+VALUES ('Éxitos del Verano', 'Varios Artistas', 20, 72.30, 2);
+
+INSERT INTO playlists (titulo, interprete, cantidad_temas, duracion_total, genero_id) 
+VALUES ('Jazz en la Noche', 'Miles Davis', 8, 55.10, 3);
+
+INSERT INTO playlists (titulo, interprete, cantidad_temas, duracion_total, genero_id) 
+VALUES ('Deep House Vibes', 'Calvin Harris', 15, 90.00, 4);
+
+INSERT INTO playlists (titulo, interprete, cantidad_temas, duracion_total, genero_id) 
+VALUES ('Golden Era Hip-Hop', 'Notorious B.I.G', 18, 67.45, 5);
+
+INSERT INTO playlists (titulo, interprete, cantidad_temas, duracion_total, genero_id) 
+VALUES ('Beethoven Essentials', 'Berlín Philharmonic', 6, 120.00, 6);
+
+INSERT INTO playlists (titulo, interprete, cantidad_temas, duracion_total, genero_id) 
+VALUES ('Perreo Mix 2024', 'Bad Bunny', 25, 85.20, 7);
+
+INSERT INTO playlists (titulo, interprete, cantidad_temas, duracion_total, genero_id) 
+VALUES ('Thrash Metal Classics', 'Metallica', 10, 52.30, 8);
+
+INSERT INTO playlists (titulo, interprete, cantidad_temas, duracion_total, genero_id) 
+VALUES ('Rock Nacional Argento', 'Soda Stereo', 14, 58.40, 1);
+
+INSERT INTO playlists (titulo, interprete, cantidad_temas, duracion_total, genero_id) 
+VALUES ('Lofi Hip-Hop Study', 'ChilledCow', 30, 110.00, 5);
 ```
 
 ---
