@@ -52,28 +52,6 @@ src/
 
 ---
 
-## ⚙️ Configuración y ejecución
-
-### 1. Base de datos
-
-Tener un servidor MySQL activo (XAMPP o MySQL Workbench) y crear una base de datos vacía. Luego configurar `application.properties`:
-
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/nombre_tu_bd
-spring.datasource.username=tu_usuario
-spring.datasource.password=tu_contraseña
-spring.jpa.hibernate.ddl-auto=update
-```
-
-### 2. Ejecutar
-
-1. Importar el proyecto como **Maven Project** en tu IDE.
-2. Localizar la clase anotada con `@SpringBootApplication`.
-3. Ejecutar como **Java Application**.
-4. Acceder en: `http://localhost:8080`
-
----
-
 ## 📝 Estándares de codificación
 
 - **Nomenclatura:** `camelCase` para métodos y variables · `PascalCase` para clases.
